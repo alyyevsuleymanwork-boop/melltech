@@ -1,0 +1,169 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+  <div class="topbar">
+    <b>Бесплатная доставка от 5 000 ₽</b>
+    <span>•</span>
+    30 дней на возврат
+    <span>•</span>
+    Гарантия до 2 лет
+  </div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <button class="icon-btn menu-toggle">☰</button>
+      <a class="brand" href="index.html">MELLTECH<small>LOGO TO BE CREATED</small></a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a class="active" href="{% url 'goods:catalog' %}">Каталог</a>
+        <a href="shop.html#new">Новинки</a>
+        <a href="shop.html#bestsellers">Бестселлеры</a>
+        <a href="{% url 'main:about' %}">О магазине</a>
+        <a href="support.html">Поддержка</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-search aria-label="Поиск">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+        </button>
+        <a class="icon-btn account" href="support.html" aria-label="Профиль">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M4.5 21c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/>
+          </svg>
+        </a>
+        <a class="icon-btn" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 4h2l2.2 12h11.4L21 8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a>　/　<a href="{% url 'goods:catalog' %}">Каталог</a>　/　{{ product.type }}
+    </div>
+
+    <section class="product-detail">
+      <div>
+        <div class="gallery-main">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85" alt="{{ product.name }}">
+        </div>
+        <div class="thumbs">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=180&q=75" alt="{{ product.name }} — вид 1">
+          </div>
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=180&q=75" alt="{{ product.name }} — вид 2">
+          </div>
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=180&q=75" alt="{{ product.name }} — вид 3">
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-info">
+        <div class="product-category">{{ product.type }}</div>
+        <h1>{{ product.name }}</h1>
+        <div class="rating">
+          ★★★★★
+          <small>{{ product.rating }} · {{ product.reviews }} отзывов</small>
+        </div>
+        <div class="detail-price">
+          {{ product.price }} ₽
+          {% if product.old %}
+            <span class="old-price">{{ product.old }} ₽</span>
+          {% endif %}
+          {% if product.badge %}
+            <span class="badge">{{ product.badge }}</span>
+          {% endif %}
+        </div>
+        <p>Компактный формат 75% с сохранением функционального ряда, тактильный отклик и продуманная эргономика для работы и игр каждый день.</p>
+        <div class="stock">В наличии · отправим сегодня</div>
+        <div class="buy-row">
+          <div class="quantity">
+            <button type="button" data-demo="Количество изменится после подключения корзины">−</button>
+            1
+            <button type="button" data-demo="Количество изменится после подключения корзины">+</button>
+          </div>
+          <button type="button" class="btn" data-add>Добавить в корзину</button>
+          <button type="button" class="btn btn-light" data-demo="Добавили в избранное">♡</button>
+        </div>
+        <div class="spec-list">
+          <div><b>Формат</b><span>75% (84 клавиши)</span></div>
+          <div><b>Подключение</b><span>2.4 ГГц / Bluetooth 5.1 / USB-C</span></div>
+          <div><b>Гарантия</b><span>2 года</span></div>
+          <div><b>Возврат</b><span>30 дней</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:15px">
+      <div class="section-heading">
+        <div>
+          <h2>С этим выбирают</h2>
+          <p>Популярные устройства из каталога</p>
+        </div>
+      </div>
+      <div class="product-grid" id="related-products"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">MELLTECH<small style="color:#777">LOGO TO BE CREATED</small></a>
+          <p>Современная техника для жизни в твоём ритме.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Покупателям</h3>
+          <a href="{% url 'goods:catalog' %}">Каталог</a>
+          <a href="support.html#delivery">Доставка</a>
+          <a href="support.html#returns">Возврат</a>
+        </div>
+        <div class="footer-col">
+          <h3>MellTech</h3>
+          <a href="{% url 'main:about' %}">О компании</a>
+          <a href="support.html">Контакты</a>
+        </div>
+        <div class="footer-col">
+          <h3>Связаться</h3>
+          <a href="mailto:hello@melltech.ru">hello@melltech.ru</a>
+          <a href="tel:+78005553535">8 800 555-35-35</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MELLTECH. Учебный frontend-концепт.</span>
+        <span>Политика конфиденциальности　 Условия продажи</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay">
+    <div class="search-panel">
+      <button type="button" class="search-close">×</button>
+      <input type="search" placeholder="Что ищем?">
+    </div>
+  </div>
+
+  <div class="notice"></div>
+
+  <script src="{% static 'products.js' %}"></script>
+  <script src="{% static 'app.js' %}"></script>
+</body>
+</html>

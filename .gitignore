@@ -1,0 +1,15 @@
+# Python stuff
+venv/
+.pylintrc
+__pycache__/
+
+# Ide stuff
+.vscode/
+.idea
+
+# Django stuff
+db.sqlite3
+media/
+.DS_Store
+*.py[cod]
+.env

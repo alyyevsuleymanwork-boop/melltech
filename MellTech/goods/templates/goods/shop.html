@@ -1,0 +1,209 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{% static "styles.css" %}">
+</head>
+<body>
+
+  <div class="topbar">
+    <b>Бесплатная доставка от 5 000 ₽</b>
+    <span>•</span>
+    30 дней на возврат
+    <span>•</span>
+    Гарантия до 2 лет
+  </div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <button class="icon-btn menu-toggle">☰</button>
+      <a class="brand" href="index.html">
+        MELLTECH
+        <small>LOGO TO BE CREATED</small>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a class="active" href="{% url "goods:catalog" %}">Каталог</a>
+        <a href="shop.html#new">Новинки</a>
+        <a href="shop.html#bestsellers">Бестселлеры</a>
+        <a href="{% url "main:about" %}">О магазине</a>
+        <a href="support.html">Поддержка</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" data-search>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+        </button>
+
+        <a class="icon-btn account" href="support.html" aria-label="Профиль">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M4.5 21c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/>
+          </svg>
+        </a>
+
+        <a class="icon-btn" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 4h2l2.2 12h11.4L21 8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div>
+          <div class="eyebrow">Твоя техника — твои правила</div>
+          <h1>Каталог</h1>
+          <p>Подобрали устройства для продуктивных дней, ярких впечатлений и отдыха. Найди то, что подходит именно тебе.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80" alt="Ноутбук">
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Главная</a>　/　Каталог
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filters">
+          <div class="filter-group">
+            <h3>Категории</h3>
+            {% for category in categories %}
+              <label class="filter-option"><input type="checkbox" value="{{ category.id }}"> {{ category.name }}</label>
+            {% empty %}
+              <small>Категории пока не добавлены.</small>
+            {% endfor %}
+          </div>
+
+          <div class="filter-group">
+            <h3>Цена</h3>
+            <label class="filter-option"><input type="checkbox"> До 15 000 ₽</label>
+            <label class="filter-option"><input type="checkbox"> 15 000–50 000 ₽</label>
+            <label class="filter-option"><input type="checkbox"> От 50 000 ₽</label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Наличие</h3>
+            <label class="filter-option"><input type="checkbox"> В наличии</label>
+          </div>
+        </aside>
+
+        <section>
+          <div class="catalog-toolbar">
+            <small>Показано {{ products|length }} товаров</small>
+            <select aria-label="Сортировка">
+              <option>Сначала популярные</option>
+              <option>Сначала дешевле</option>
+              <option>Сначала дороже</option>
+              <option>Новинки</option>
+            </select>
+          </div>
+
+          <div class="product-grid catalog-grid" id="catalog-products">
+            {% for product in products %}
+              <article class="product-card">
+                <a href="{% url "goods:product" %}" class="product-image">
+                  {% if product.badge %}
+                    <span class="badge {% if product.badge == 'Новинка' %}blue{% endif %}">{{ product.badge }}</span>
+                  {% endif %}
+                  <img src="https://images.unsplash.com/{{ product.image }}?auto=format&fit=crop&w=600&q=80" alt="{{ product.name }}">
+                </a>
+                <button class="quick-add" data-add aria-label="Добавить {{ product.name }}">+</button>
+                <div class="product-info">
+                  <div class="product-category">{{ product.type }}</div>
+                  <h3><a href="product.html">{{ product.name }}</a></h3>
+                  <div class="rating">★★★★★ <small>{{ product.rating }} ({{ product.reviews }})</small></div>
+                  <div class="price-row">
+                    <span class="price">{{ product.price }}</span>
+                    {% if product.old %}
+                      <span class="old-price">{{ product.old }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+              </article>
+            {% empty %}
+              <p>Товары пока не добавлены.</p>
+            {% endfor %}
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="section" id="new">
+      <div class="container">
+        <div class="promo-band">
+          <div>
+            <div class="eyebrow" style="color:#397cff">Скоро здесь</div>
+            <h2>Твоя следующая любимая вещь</h2>
+            <p>Подпишись на новости, чтобы первым узнать о свежих поступлениях.</p>
+          </div>
+          <a href="support.html" class="btn">Узнать больше →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            MELLTECH
+            <small style="color:#777">LOGO TO BE CREATED</small>
+          </a>
+          <p>Современная техника для жизни в твоём ритме. Подбираем устройства, на которые можно положиться.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Покупателям</h3>
+          <a href="shop.html">Каталог</a>
+          <a href="support.html#delivery">Доставка и оплата</a>
+          <a href="support.html#returns">Возврат</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>MellTech</h3>
+          <a href="{% url "main:about" %}">О компании</a>
+          <a href="support.html">Контакты</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Связаться</h3>
+          <a href="mailto:hello@melltech.ru">hello@melltech.ru</a>
+          <a href="tel:+78005553535">8 800 555-35-35</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MELLTECH. Учебный frontend-концепт.</span>
+        <span>Политика конфиденциальности　 Условия продажи</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay">
+    <div class="search-panel">
+      <button class="search-close">×</button>
+      <input type="search" placeholder="Что ищем?">
+    </div>
+  </div>
+
+  <div class="notice"></div>
+
+  <script src="{% static "app.js" %}"></script>
+</body>
+</html>

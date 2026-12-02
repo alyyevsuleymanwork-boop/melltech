@@ -1,0 +1,180 @@
+{% load static %}
+<!Doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{% static "styles.css" %}">
+</head>
+<body>
+  <div class="topbar">
+    <b>Бесплатная доставка от 5 000 ₽</b>
+    <span>•</span>
+    30 дней на возврат
+    <span>•</span>
+    Гарантия до 2 лет
+  </div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <button class="icon-btn menu-toggle">☰</button>
+      <a class="brand" href="index.html">MELLTECH<small>LOGO TO BE CREATED</small></a>
+
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="{% url "goods:catalog" %}">Каталог</a>
+        <a href="shop.html#new">Новинки</a>
+        <a href="shop.html#bestsellers">Бестселлеры</a>
+        <a class="active" href="about.html">О магазине</a>
+        <a href="support.html">Поддержка</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" data-search aria-label="Поиск">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+        </button>
+
+        <a class="icon-btn account" href="support.html" aria-label="Профиль">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M4.5 21c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"/>
+          </svg>
+        </a>
+
+        <a class="icon-btn" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 4h2l2.2 12h11.4L21 8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div>
+          <div class="eyebrow">Наша философия</div>
+          <h1>Технологии<br>для жизни</h1>
+          <p>MELLTECH — концепция магазина современной электроники, где продуманный выбор встречается с заботливым сервисом.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Рабочее пространство">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="eyebrow" style="color:#397cff">О MELLTECH</div>
+            <h2 class="page-title" style="margin-top:12px">Выбирать проще.<br>Пользоваться дольше.</h2>
+            <p>Мы верим, что хорошая техника должна делать повседневные вещи удобнее. Поэтому в ассортименте MELLTECH — устройства с понятной ценностью, надежными характеристиками и поддержкой после покупки.</p>
+            <p>Этот сайт — frontend-концепт будущего магазина. Здесь показаны ключевые страницы и интерфейсы, которые можно подключить к Django и наполнить реальными товарами.</p>
+            <a href="shop.html" class="btn">Перейти в каталог →</a>
+
+            <div class="stat-row">
+              <div class="stat">
+                <b>{{ return }}</b>
+                <span>на возврат</span>
+              </div>
+              <div class="stat">
+                <b>{{ guarantee }}</b>
+                <span>гарантии</span>
+              </div>
+              <div class="stat">
+                <b>{{ care }}</b>
+                <span>забота о тебе</span>
+              </div>
+            </div>
+          </div>
+
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="Команда за работой">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#f7f8fa">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>Что важно для нас</h2>
+            <p>Принципы, которые лежат в основе MELLTECH</p>
+          </div>
+        </div>
+
+        <div class="info-cards">
+          <article class="info-card">
+            <div class="eyebrow" style="color:#397cff">01 / Выбор</div>
+            <h3>Только нужное</h3>
+            <p>Помогаем разобраться в характеристиках и найти устройство под твои задачи.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="eyebrow" style="color:#397cff">02 / Сервис</div>
+            <h3>Поддержка рядом</h3>
+            <p>От первого вопроса до использования — мы остаёмся на связи.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="eyebrow" style="color:#397cff">03 / Доверие</div>
+            <h3>Понятные условия</h3>
+            <p>Прозрачная информация о доставке, возврате и гарантии без мелкого шрифта.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">MELLTECH<small style="color:#777">LOGO TO BE CREATED</small></a>
+          <p>Современная техника для жизни в твоём ритме.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Покупателям</h3>
+          <a href="shop.html">Каталог</a>
+          <a href="support.html#delivery">Доставка</a>
+          <a href="support.html#returns">Возврат</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>MellTech</h3>
+          <a href="about.html">О компании</a>
+          <a href="support.html">Контакты</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Связаться</h3>
+          <a href="mailto:hello@melltech.ru">{{ email }}</a>
+          <a href="tel:+78005553535">{{ phone_number }}</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MELLTECH. Учебный frontend-концепт.</span>
+        <span>Политика конфиденциальности　 Условия продажи</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay">
+    <div class="search-panel">
+      <button class="search-close">×</button>
+      <input type="search" placeholder="Что ищем?">
+    </div>
+  </div>
+
+  <div class="notice"></div>
+  <script src="{% static "app.js" %}"></script>
+</body>
+</html>
