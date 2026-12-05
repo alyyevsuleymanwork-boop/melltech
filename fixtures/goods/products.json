@@ -1,0 +1,189 @@
+
+[
+    {
+        "model": "goods.categories",
+        "pk": 1,
+        "fields": {
+            "name": "Смартфоны",
+            "slug": "smartphones",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 2,
+        "fields": {
+            "name": "Ноутбуки",
+            "slug": "laptops",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 3,
+        "fields": {
+            "name": "Телевизоры",
+            "slug": "televisions",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 4,
+        "fields": {
+            "name": "Аксессуары",
+            "slug": "accessories",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 1,
+        "fields": {
+            "name": "iPhone 17 Pro",
+            "slug": "iphone-17-pro",
+            "price": "1299.00",
+            "discount": "10.00",
+            "description": "Флагманский смартфон Apple с мощным процессором и отличной камерой.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 1
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 2,
+        "fields": {
+            "name": "Samsung Galaxy S25 Ultra",
+            "slug": "samsung-galaxy-s25-ultra",
+            "price": "1199.00",
+            "discount": "5.00",
+            "description": "Премиальный смартфон Samsung с большим экраном и продвинутой камерой.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 1
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 3,
+        "fields": {
+            "name": "Xiaomi 15",
+            "slug": "xiaomi-15",
+            "price": "799.00",
+            "discount": "0.00",
+            "description": "Современный смартфон Xiaomi с высокой производительностью.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 1
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 4,
+        "fields": {
+            "name": "MacBook Air M4",
+            "slug": "macbook-air-m4",
+            "price": "1099.00",
+            "discount": "7.00",
+            "description": "Лёгкий ноутбук Apple для работы, учёбы и повседневных задач.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 2
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 5,
+        "fields": {
+            "name": "ASUS ROG Strix",
+            "slug": "asus-rog-strix",
+            "price": "1899.00",
+            "discount": "10.00",
+            "description": "Мощный игровой ноутбук для современных игр и сложных задач.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 2
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 6,
+        "fields": {
+            "name": "Samsung OLED 55",
+            "slug": "samsung-oled-55",
+            "price": "1499.00",
+            "discount": "15.00",
+            "description": "Телевизор с OLED-экраном и высоким качеством изображения.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 3
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 7,
+        "fields": {
+            "name": "LG Smart TV 50",
+            "slug": "lg-smart-tv-50",
+            "price": "699.00",
+            "discount": "0.00",
+            "description": "Современный Smart TV для просмотра фильмов и сериалов.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 3
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 8,
+        "fields": {
+            "name": "AirPods Pro 3",
+            "slug": "airpods-pro-3",
+            "price": "249.00",
+            "discount": "5.00",
+            "description": "Беспроводные наушники с активным шумоподавлением.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 4
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 9,
+        "fields": {
+            "name": "Logitech MX Master 3S",
+            "slug": "logitech-mx-master-3s",
+            "price": "99.00",
+            "discount": "0.00",
+            "description": "Эргономичная беспроводная мышь для работы и повседневного использования.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 4
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 10,
+        "fields": {
+            "name": "Sony WH-1000XM6",
+            "slug": "sony-wh-1000xm6",
+            "price": "399.00",
+            "discount": "10.00",
+            "description": "Полноразмерные беспроводные наушники с качественным звуком.",
+            "is_available": true,
+            "created_at": "2026-12-01T12:00:00Z",
+            "image": null,
+            "category": 4
+        }
+    }
+]

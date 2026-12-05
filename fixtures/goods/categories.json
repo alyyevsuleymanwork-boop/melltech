@@ -1,0 +1,93 @@
+
+[
+    {
+        "model": "goods.categories",
+        "pk": 1,
+        "fields": {
+            "name": "Смартфоны",
+            "slug": "smartphones",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 2,
+        "fields": {
+            "name": "Ноутбуки",
+            "slug": "laptops",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 3,
+        "fields": {
+            "name": "Компьютеры",
+            "slug": "computers",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 4,
+        "fields": {
+            "name": "Планшеты",
+            "slug": "tablets",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 5,
+        "fields": {
+            "name": "Телевизоры",
+            "slug": "televisions",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 6,
+        "fields": {
+            "name": "Наушники",
+            "slug": "headphones",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 7,
+        "fields": {
+            "name": "Аксессуары",
+            "slug": "accessories",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 8,
+        "fields": {
+            "name": "Игровые приставки",
+            "slug": "gaming-consoles",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 9,
+        "fields": {
+            "name": "Фотоаппараты",
+            "slug": "cameras",
+            "image": null
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 10,
+        "fields": {
+            "name": "Умные часы",
+            "slug": "smartwatches",
+            "image": null
+        }
+    }
+]
