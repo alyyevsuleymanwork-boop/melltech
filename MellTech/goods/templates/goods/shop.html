@@ -120,7 +120,9 @@
                   {% if product.badge %}
                     <span class="badge {% if product.badge == 'Новинка' %}blue{% endif %}">{{ product.badge }}</span>
                   {% endif %}
-                  <img src="https://images.unsplash.com/{{ product.image }}?auto=format&fit=crop&w=600&q=80" alt="{{ product.name }}">
+                  {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                  {% endif %}
                 </a>
                 <button class="quick-add" data-add aria-label="Добавить {{ product.name }}">+</button>
                 <div class="product-info">

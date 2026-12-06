@@ -1,41 +1,4 @@
-
 [
-    {
-        "model": "goods.categories",
-        "pk": 1,
-        "fields": {
-            "name": "Смартфоны",
-            "slug": "smartphones",
-            "image": null
-        }
-    },
-    {
-        "model": "goods.categories",
-        "pk": 2,
-        "fields": {
-            "name": "Ноутбуки",
-            "slug": "laptops",
-            "image": null
-        }
-    },
-    {
-        "model": "goods.categories",
-        "pk": 3,
-        "fields": {
-            "name": "Телевизоры",
-            "slug": "televisions",
-            "image": null
-        }
-    },
-    {
-        "model": "goods.categories",
-        "pk": 4,
-        "fields": {
-            "name": "Аксессуары",
-            "slug": "accessories",
-            "image": null
-        }
-    },
     {
         "model": "goods.products",
         "pk": 1,
