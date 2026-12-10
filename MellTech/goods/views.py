@@ -16,20 +16,13 @@ def catalog(request):
     return render(request, "goods/shop.html", context) 
 
 
-def product(request):
-    product_data = {
-        "name": "Клавиатура Mech 75",
-        "type": "Аксессуары",
-        "price": "12 490",
-        "old": "14 990",
-        "rating": "4.8",
-        "reviews": "63",
-        "badge": "−17%",
-    }
+def product(request, product_slug):
+
+    product = Products.objects.get(slug=product_slug)
 
     context = {
-        "title": f'{product_data["name"]} — MELLTECH',
-        "product": product_data,
+        "title": f'{product.name} — MELLTECH',
+        "product": product,
     }
 
     return render(request, "goods/product.html", context)
