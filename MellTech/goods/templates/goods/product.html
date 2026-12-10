@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ product.name }}</title>
+  <title>{{ title }}</title>
   <link rel="stylesheet" href="{% static 'styles.css' %}">
 </head>
 <body>
@@ -107,13 +107,24 @@
         <h1>{{ product.name }}</h1>
 
         <div class="detail-price">
-          {{ product.price }} ₽
 
           {% if product.discount > 0 %}
+            <span class="old-price">
+              {{ product.price }} ₽
+            </span>
+
+            <span>
+              {{ product.sell_price }} ₽
+            </span>
+
             <span class="badge">
               Скидка {{ product.discount }}
             </span>
+
+          {% else %}
+            {{ product.sell_price }} ₽
           {% endif %}
+
         </div>
 
         <p>

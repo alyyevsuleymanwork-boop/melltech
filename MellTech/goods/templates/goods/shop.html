@@ -129,12 +129,34 @@
                   <div class="product-category">{{ product.type }}</div>
                   <h3><a href="product.html">{{ product.name }}</a></h3>
                   <div class="rating">★★★★★ <small>{{ product.rating }} ({{ product.reviews }})</small></div>
+
                   <div class="price-row">
-                    <span class="price">{{ product.price }}</span>
-                    {% if product.old %}
-                      <span class="old-price">{{ product.old }}</span>
+
+                    {% if product.discount > 0 %}
+
+                      <span class="old-price">
+                        {{ product.price }} ₽
+                      </span>
+
+                      <span class="price">
+                        {{ product.sell_price }} ₽
+                      </span>
+
+                      <span class="badge">
+                        -{{ product.discount }}%
+                      </span>
+
+                    {% else %}
+
+                      <span class="price">
+                        {{ product.sell_price }} ₽
+                      </span>
+
                     {% endif %}
+
                   </div>
+
+
                 </div>
               </article>
             {% empty %}

@@ -32,3 +32,8 @@ class Products(models.Model):
 
     def __str__(self):
         return self.name
+
+    def sell_price(self):
+        if self.discount:
+            return round(self.price - self.price * self.discount / 100)
+        return self.price
