@@ -82,11 +82,21 @@
         <aside class="filters">
           <div class="filter-group">
             <h3>Категории</h3>
+
             {% for category in categories %}
-              <label class="filter-option"><input type="checkbox" value="{{ category.id }}"> {{ category.name }}</label>
+                <label class="filter-option">
+                    <input
+                        type="checkbox"
+                        value="{{ category.id }}"
+                        onchange="window.location.href='{% url 'goods:catalog' category.slug %}'"
+                        {% if category.slug == catalog_slug %}checked{% endif %}
+                    >
+                    {{ category.name }}
+                </label>
             {% empty %}
-              <small>Категории пока не добавлены.</small>
+                <small>Категории пока не добавлены.</small>
             {% endfor %}
+
           </div>
 
           <div class="filter-group">
