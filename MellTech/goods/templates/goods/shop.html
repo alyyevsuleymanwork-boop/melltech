@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
-  <link rel="stylesheet" href="{% static "styles.css" %}">
+  <link rel="stylesheet" href="{% static "styles.css" %}?v=2">
 </head>
 <body>
 
@@ -88,7 +88,7 @@
                     <input
                         type="checkbox"
                         value="{{ category.id }}"
-                        onchange="window.location.href='{% url 'goods:catalog' category.slug %}'"
+                        onchange="window.location.href='{% url 'goods:catalog' category.slug%}'"
                         {% if category.slug == catalog_slug %}checked{% endif %}
                     >
                     {{ category.name }}
@@ -173,6 +173,50 @@
               <p>Товары пока не добавлены.</p>
             {% endfor %}
           </div>
+
+
+{% if products.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Навигация по страницам">
+
+        {% if products.has_previous %}
+            <a href="{% url 'goods:catalog' catalog_slug products.previous_page_number %}"
+               class="pagination-arrow">
+                &larr; <span>Назад</span>
+            </a>
+        {% else %}
+            <span class="pagination-arrow disabled">
+                &larr; <span>Назад</span>
+            </span>
+        {% endif %}
+
+        <div class="pagination-pages">
+            {% for page_num in products.paginator.page_range %}
+                {% if page_num == products.number %}
+                    <span class="page-number active">{{ page_num }}</span>
+                {% else %}
+                    <a href="{% url 'goods:catalog' catalog_slug page_num %}"
+                       class="page-number">
+                        {{ page_num }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        {% if products.has_next %}
+            <a href="{% url 'goods:catalog' catalog_slug products.next_page_number %}"
+               class="pagination-arrow">
+                <span>Вперёд</span> &rarr;
+            </a>
+        {% else %}
+            <span class="pagination-arrow disabled">
+                <span>Вперёд</span> &rarr;
+            </span>
+        {% endif %}
+
+    </nav>
+{% endif %}
+
+
         </section>
       </div>
     </div>
